@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Bazar BD — Bangladeshi, Chinese & Indian Food Delivery</title>
+<meta name="description" content="Order Bangladeshi, Chinese and Indian food online in Bangladesh. Kacchi Biryani, Hakka Noodles, Butter Chicken and more — fast delivery, cash on delivery & bKash.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e65100'/%3E%3Cpath d='M14 38a18 14 0 0 1 36 0z' fill='%23fff'/%3E%3Crect x='10' y='40' width='44' height='4' rx='2' fill='%23ffd54f'/%3E%3Ccircle cx='32' cy='20' r='3' fill='%23ffd54f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-in">
+    <a class="logo" href="#" aria-label="Food Bazar BD home">
+      <svg viewBox="0 0 64 64" class="logo-mark" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#e65100"/>
+        <circle cx="32" cy="32" r="30" fill="url(#lg)"/>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff8a00"/><stop offset="1" stop-color="#d84315"/>
+        </linearGradient></defs>
+        <path d="M22 16c-2 3 2 4 0 7M32 14c-2 3 2 4 0 7M42 16c-2 3 2 4 0 7" stroke="#ffe0b2" stroke-width="2.4" fill="none" stroke-linecap="round" class="steam"/>
+        <path d="M14 40a18 15 0 0 1 36 0z" fill="#fff"/>
+        <circle cx="32" cy="23" r="3.2" fill="#ffd54f"/>
+        <rect x="9" y="42" width="46" height="4.5" rx="2.2" fill="#ffd54f"/>
+      </svg>
+      <span class="logo-text">Food<em>Bazar</em><small>BD · FOOD DELIVERY</small></span>
+    </a>
+
+    <div class="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="searchInput" type="search" placeholder="Search biryani, noodles, butter chicken…" aria-label="Search dishes">
+    </div>
+
+    <nav class="header-actions">
+      <button class="icon-btn" id="wishBtn" title="Wishlist" aria-label="Wishlist">🤍<span class="badge" id="wishCount" hidden>0</span></button>
+      <button class="cart-btn" id="cartBtn">🛒 Cart <span class="badge" id="cartCount">0</span></button>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+    <span class="float-food f1">🍛</span><span class="float-food f2">🍜</span>
+    <span class="float-food f3">🥘</span><span class="float-food f4">🍗</span>
+    <span class="float-food f5">🥟</span><span class="float-food f6">🌶️</span>
+  </div>
+  <div class="container hero-in">
+    <p class="eyebrow">🇧🇩 Dhaka · Chattogram · Sylhet · Khulna</p>
+    <h1>Hot, Fresh &amp; <span class="grad">Full of Flavour</span><br>Delivered to Your Door</h1>
+    <p class="hero-sub">Authentic <strong>Bangladeshi</strong>, sizzling <strong>Chinese</strong> and rich <strong>Indian</strong> dishes — 48+ favourites, honest BDT prices, cash on delivery &amp; bKash.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#menu">🍽️ Order Now</a>
+      <a class="btn btn-ghost" href="#offers">🔥 Today's Offers</a>
+    </div>
+    <ul class="hero-stats">
+      <li><strong>48+</strong><span>Dishes</span></li>
+      <li><strong>30–45<span>min</span></strong><span>Avg. Delivery</span></li>
+      <li><strong>4.8★</strong><span>Customer Rating</span></li>
+      <li><strong>৳60</strong><span>Delivery Charge</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cuisine-strip container" aria-label="Browse by cuisine">
+  <button class="cuisine-card cc-bd" data-jump="bangladeshi">
+    <span class="cc-emoji">🍛</span><strong>Bangladeshi</strong><small>Kacchi · Ilish · Fuchka</small>
+  </button>
+  <button class="cuisine-card cc-cn" data-jump="chinese">
+    <span class="cc-emoji">🍜</span><strong>Chinese</strong><small>Noodles · Dim Sum · Manchurian</small>
+  </button>
+  <button class="cuisine-card cc-in" data-jump="indian">
+    <span class="cc-emoji">🥘</span><strong>Indian</strong><small>Butter Chicken · Biryani · Dosa</small>
+  </button>
+</section>
+
+<main class="container" id="menu">
+  <div class="menu-head">
+    <h2>🍴 Our Menu</h2>
+    <p id="resultInfo"></p>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="Cuisine">
+      <button class="tab active" data-cuisine="all">All</button>
+      <button class="tab" data-cuisine="bangladeshi">🇧🇩 Bangladeshi</button>
+      <button class="tab" data-cuisine="chinese">🥢 Chinese</button>
+      <button class="tab" data-cuisine="indian">🪔 Indian</button>
+    </div>
+    <div class="toolbar-right">
+      <div class="veg-filter" role="group" aria-label="Veg filter">
+        <button class="chip active" data-veg="all">All</button>
+        <button class="chip" data-veg="veg">🟢 Veg</button>
+        <button class="chip" data-veg="nonveg">🔴 Non-Veg</button>
+      </div>
+      <select id="sortSelect" aria-label="Sort dishes">
+        <option value="popular">Sort: Popularity</option>
+        <option value="low">Price: Low → High</option>
+        <option value="high">Price: High → Low</option>
+        <option value="rating">Rating</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="offers" class="offer-banner">
+    <span>🎉 <strong>Offer:</strong> Free delivery on orders over <strong>৳999</strong> · Extra 10% off with bKash payment</span>
+  </div>
+
+  <div class="grid" id="dishGrid"></div>
+  <p class="empty" id="emptyMsg" hidden>😔 No dishes found. Try another search or filter.</p>
+</main>
+
+<section class="why container">
+  <h2>Why Food Bazar BD?</h2>
+  <div class="why-grid">
+    <div class="why-card"><span>🛵</span><h3>Fast Delivery</h3><p>Hot food at your door in 30–45 minutes, tracked every step.</p></div>
+    <div class="why-card"><span>👨‍🍳</span><h3>Expert Chefs</h3><p>Traditional recipes cooked fresh after you order — never reheated.</p></div>
+    <div class="why-card"><span>💵</span><h3>Easy Payment</h3><p>Cash on Delivery or bKash — pay the way you like.</p></div>
+    <div class="why-card"><span>🌶️</span><h3>Your Spice, Your Way</h3><p>Mild, medium or extra hot — choose spice level for every dish.</p></div>
+  </div>
+</section>
+
+<section class="creator container">
+  <div class="creator-card">
+    <img src="img/creator.svg" alt="Syed Amin Hussain" class="creator-img">
+    <div>
+      <small>CREATOR</small>
+      <h3>Created by Syed Amin Hussain</h3>
+      <p>Designed &amp; built with ❤️ in Bangladesh — a professional food delivery experience for Bangladeshi, Chinese &amp; Indian food lovers.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="foot-logo">Food<em>Bazar</em> BD</p>
+      <p>Fresh Bangladeshi, Chinese &amp; Indian food, delivered hot across Bangladesh.</p>
+    </div>
+    <div><h4>Cuisines</h4><a href="#menu" data-jump="bangladeshi">Bangladeshi</a><a href="#menu" data-jump="chinese">Chinese</a><a href="#menu" data-jump="indian">Indian</a></div>
+    <div><h4>Help</h4><a href="#menu">Track Order</a><a href="#menu">Delivery Info</a><a href="#menu">Refunds</a></div>
+    <div><h4>Contact</h4><p>📞 +880 1XXX-XXXXXX<br>✉️ hello@foodbazarbd.example<br>📍 Sylhet, Bangladesh</p></div>
+  </div>
+  <p class="copy">© <span id="year"></span> Food Bazar BD · Created by Syed Amin Hussain</p>
+</footer>
+
+<!-- Quick view modal -->
+<div class="modal" id="quickModal" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Dish details">
+    <button class="x" data-close aria-label="Close">✕</button>
+    <div id="quickContent"></div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<div class="drawer-wrap" id="cartWrap" hidden>
+  <div class="backdrop" data-close-cart></div>
+  <aside class="drawer" aria-label="Shopping cart">
+    <div class="drawer-head"><h3>🛒 Your Cart</h3><button class="x" data-close-cart aria-label="Close cart">✕</button></div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+</div>
+
+<!-- Checkout modal -->
+<div class="modal" id="checkoutModal" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Checkout">
+    <button class="x" data-close aria-label="Close">✕</button>
+    <div id="checkoutContent"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
