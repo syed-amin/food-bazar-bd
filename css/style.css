@@ -223,3 +223,9 @@ main{padding:3rem 0 1rem}
 }
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Real dish photos (fallback SVG shows if image fails) */
+.dish-photo{position:absolute;inset:0;display:grid;place-items:center}
+.dish-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.card:hover .dish-photo img{transform:scale(1.07)}
+.quick-visual{position:relative;overflow:hidden}

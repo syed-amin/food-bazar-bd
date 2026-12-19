@@ -5,72 +5,72 @@ const CUISINES = {
   chinese:     { label: "Chinese",     flag: "🥢", bg: "linear-gradient(150deg,#ffebee,#ffcdd2)", main: "#c62828", sub: "#7f0000" },
   indian:      { label: "Indian",      flag: "🪔", bg: "linear-gradient(150deg,#f3e5f5,#e1bee7)", main: "#ad1457", sub: "#560027" }
 };
-/* [name, price, oldPrice(0=none), rating, time, spicy 0-3, veg, badge, description] */
+/* [name, price, oldPrice(0=none), rating, time, spicy 0-3, veg, badge, description, img] */
 const RAW = {
 bangladeshi: [
-["Kacchi Biryani",420,520,4.9,"35-45 min",2,0,"Popular","Fragrant basmati layered with tender mutton, potato & saffron — Dhaka's most loved biryani."],
-["Morog Polao",350,0,4.8,"30-40 min",1,0,"Chef Special","Golden polao rice with a whole spiced chicken leg, egg & crispy onions."],
-["Beef Tehari",320,380,4.7,"30-40 min",3,0,"Popular","Old Dhaka style tehari — small-grain rice cooked with spicy beef cubes & mustard oil."],
-["Ilish Bhaja",550,650,4.9,"25-35 min",1,0,"Chef Special","Crispy fried hilsa, the king of Bangladeshi fish, served with onion & green chilli."],
-["Shorshe Ilish",580,0,4.8,"30-40 min",2,0,"","Hilsa simmered in pungent mustard gravy — a true Bengali delicacy."],
-["Beef Bhuna",380,450,4.8,"35-45 min",3,0,"Popular","Slow-cooked beef in thick, dark, spicy bhuna gravy. Perfect with rice or paratha."],
-["Chicken Roast",340,0,4.7,"30-40 min",2,0,"","Wedding-style chicken roast in rich onion-yogurt gravy with a hint of sweetness."],
-["Fuchka (12 pcs)",150,180,4.8,"15-25 min",3,1,"Popular","Crispy shells filled with spiced potato, chickpea & tangy tamarind water."],
-["Chotpoti",130,0,4.6,"15-25 min",3,1,"","Spicy chickpea-potato chaat with egg, onion, coriander & tamarind sauce."],
-["Haleem",220,260,4.7,"20-30 min",2,0,"Offer","Slow-cooked lentil, wheat & beef haleem topped with ginger, lemon & fried onion."],
-["Khichuri & Beef",300,0,4.6,"25-35 min",2,0,"","Rainy-day favourite: soft moong dal khichuri with spicy beef bhuna."],
-["Rui Fish Curry",320,0,4.5,"25-35 min",2,0,"","Rohu fish in light tomato-onion curry with fresh coriander."],
-["Shutki Bhuna",280,330,4.4,"25-35 min",3,0,"Chef Special","Dry fish bhuna with garlic, chilli & onion — bold Sylheti flavour."],
-["Aloo Bhorta & Rice",180,0,4.5,"20-30 min",2,1,"","Mashed potato with mustard oil, onion & chilli, served with steamed rice & dal."],
-["Begun Bhaja Thali",240,280,4.4,"20-30 min",1,1,"Offer","Fried brinjal, dal, rice & salad — a comforting Bengali thali."],
-["Mutton Rezala",480,560,4.8,"35-45 min",2,0,"Chef Special","Mutton in silky white yogurt-poppy gravy, mildly spiced & aromatic."],
-["Jhalmuri Special",100,0,4.5,"10-20 min",3,1,"","Puffed rice tossed with mustard oil, onion, chilli, chanachur & lemon."],
-["Doi Fuchka",180,220,4.7,"15-25 min",2,1,"Offer","Fuchka topped with sweet yogurt, tamarind & crunchy sev."]
+["Kacchi Biryani",420,520,4.9,"35-45 min",2,0,"Popular","Fragrant basmati layered with tender mutton, potato & saffron — Dhaka's most loved biryani.","https://passportplate.com/img/recipes/kacchi-biryani-1600.webp"],
+["Morog Polao",350,0,4.8,"30-40 min",1,0,"Chef Special","Golden polao rice with a whole spiced chicken leg, egg & crispy onions.","https://dekchibiriyani.com/cdn/shop/files/Shahi-morog-polao-combo-1-1.jpg?v=1732137830&width=533"],
+["Beef Tehari",320,380,4.7,"30-40 min",3,0,"Popular","Old Dhaka style tehari — small-grain rice cooked with spicy beef cubes & mustard oil.","https://chefakrecipes.com/recipe-images/tehari.jpg"],
+["Ilish Bhaja",550,650,4.9,"25-35 min",1,0,"Chef Special","Crispy fried hilsa, the king of Bangladeshi fish, served with onion & green chilli.","https://helenfood.ca/__l5e/assets-v1/770040f6-3513-4848-b67c-e8ebce0d461e/Ilish_Bhaja.webp"],
+["Shorshe Ilish",580,0,4.8,"30-40 min",2,0,"","Hilsa simmered in pungent mustard gravy — a true Bengali delicacy.","https://www.chittaranjanpark.com/images/recipes/shorshe-ilish.png"],
+["Beef Bhuna",380,450,4.8,"35-45 min",3,0,"Popular","Slow-cooked beef in thick, dark, spicy bhuna gravy. Perfect with rice or paratha.","https://passportplate.com/img/recipes/gorur-mangsho-bhuna-960.webp"],
+["Chicken Roast",340,0,4.7,"30-40 min",2,0,"","Wedding-style chicken roast in rich onion-yogurt gravy with a hint of sweetness.","https://miscateringbd.com/wp-content/uploads/2023/09/IMG_6193-950x950.jpg"],
+["Fuchka (12 pcs)",150,180,4.8,"15-25 min",3,1,"Popular","Crispy shells filled with spiced potato, chickpea & tangy tamarind water.","https://chicknnest.nbg1.your-objectstorage.com/dishroute.com/images/recipes/fuchka/hero.jpg"],
+["Chotpoti",130,0,4.6,"15-25 min",3,1,"","Spicy chickpea-potato chaat with egg, onion, coriander & tamarind sauce.","https://rosuii.com/storage/recipes/chotpoti-recipe.webp"],
+["Haleem",220,260,4.7,"20-30 min",2,0,"Offer","Slow-cooked lentil, wheat & beef haleem topped with ginger, lemon & fried onion.","https://nutriscan.app/calories-nutrition/images/haleem-d3d56.webp"],
+["Khichuri & Beef",300,0,4.6,"25-35 min",2,0,"","Rainy-day favourite: soft moong dal khichuri with spicy beef bhuna.","https://sagarathome.com/cdn/shop/files/BR10_AachariBeefKhichuri_B_1800x.png?v=1707546896"],
+["Rui Fish Curry",320,0,4.5,"25-35 min",2,0,"","Rohu fish in light tomato-onion curry with fresh coriander.","https://flavorsofb-a883aac4ebb917e6-endpoint.azureedge.net/blobflavorsofbdb4cee0fa9/wp-content/uploads/2024/04/Rui-Kalia_sm-1.jpg"],
+["Shutki Bhuna",280,330,4.4,"25-35 min",3,0,"Chef Special","Dry fish bhuna with garlic, chilli & onion — bold Sylheti flavour.","https://swadeshiofood.com/uploads/media/blog-loitta-shutki-bhuna-recipe-cover.webp"],
+["Aloo Bhorta & Rice",180,0,4.5,"20-30 min",2,1,"","Mashed potato with mustard oil, onion & chilli, served with steamed rice & dal.","https://indiancaloriestorage.blob.core.windows.net/food-images-public/recipes/india/aloo-bharta-bengali-west/step-6-taste-adjust-salt-spices-needed-e9b43bd8.webp"],
+["Begun Bhaja Thali",240,280,4.4,"20-30 min",1,1,"Offer","Fried brinjal, dal, rice & salad — a comforting Bengali thali.","https://pipingpotcurry.com/wp-content/uploads/2023/03/BEGUN-BHAJA-Playful-Cooking-e1680816072779.jpg"],
+["Mutton Rezala",480,560,4.8,"35-45 min",2,0,"Chef Special","Mutton in silky white yogurt-poppy gravy, mildly spiced & aromatic.","https://www.bindcatering.com/assets/menu/mutton-rezala.webp"],
+["Jhalmuri Special",100,0,4.5,"10-20 min",3,1,"","Puffed rice tossed with mustard oil, onion, chilli, chanachur & lemon.","https://www.quicklly.com/upload_images/product/1698774458-jhal-muri.jpg"],
+["Doi Fuchka",180,220,4.7,"15-25 min",2,1,"Offer","Fuchka topped with sweet yogurt, tamarind & crunchy sev.","https://www.babycafeny.com/airo-assets/images/menu/fuchka"]
 ],
 chinese: [
-["Hakka Noodles",280,340,4.7,"20-30 min",2,0,"Popular","Wok-tossed noodles with chicken, egg, crunchy vegetables & smoky sauce."],
-["Chicken Fried Rice",260,0,4.6,"20-30 min",1,0,"Popular","Classic egg & chicken fried rice with spring onion and peas."],
-["Chicken Manchurian",340,400,4.8,"25-35 min",2,0,"Chef Special","Crispy chicken balls glazed in garlic-soy Manchurian sauce."],
-["Dim Sum (8 pcs)",300,360,4.8,"20-30 min",1,0,"Popular","Steamed chicken dumplings with chilli-garlic dipping sauce."],
-["Hot & Sour Soup",200,0,4.5,"15-25 min",3,0,"","Tangy, peppery soup with chicken, mushroom, tofu & egg ribbons."],
-["Beef Chow Mein",360,420,4.7,"25-35 min",2,0,"Offer","Stir-fried noodles with tender beef strips & capsicum in dark soy sauce."],
-["Sweet & Sour Chicken",330,0,4.6,"25-35 min",1,0,"","Crispy chicken in glossy sweet-sour sauce with pineapple & peppers."],
-["Kung Pao Chicken",370,440,4.8,"25-35 min",3,0,"Chef Special","Spicy Sichuan chicken with peanuts, dried chillies & Sichuan pepper."],
-["Spring Rolls (6 pcs)",180,220,4.5,"15-25 min",1,1,"Offer","Golden crispy vegetable spring rolls with sweet chilli dip."],
-["Wonton Soup",240,0,4.6,"20-30 min",1,0,"","Silky chicken wontons in clear ginger broth with spring onion."],
-["Chilli Garlic Prawns",520,620,4.9,"25-35 min",3,0,"Chef Special","Juicy prawns wok-tossed with chilli, garlic & spring onion."],
-["Schezwan Fried Rice",300,350,4.6,"20-30 min",3,0,"","Fiery Schezwan rice with chicken, egg & crunchy vegetables."],
-["Vegetable Manchurian",260,0,4.4,"20-30 min",2,1,"","Veggie dumplings in garlic Manchurian sauce — a veg favourite."],
-["Chicken Lollipop",320,380,4.7,"25-35 min",2,0,"Popular","Frenched chicken wings in spicy glaze, served with schezwan dip."],
-["Egg Drop Soup",170,0,4.3,"15-20 min",0,1,"","Comforting corn & egg drop soup, light and silky."],
-["Beef in Black Bean Sauce",450,520,4.8,"30-40 min",2,0,"Chef Special","Tender beef, peppers & onion in savoury black bean sauce."],
-["Chowmein Veg",220,260,4.4,"20-30 min",2,1,"Offer","Street-style veg chowmein with cabbage, carrot & chilli sauce."],
-["Honey Chilli Potato",210,0,4.5,"15-25 min",2,1,"Popular","Crispy potato fingers tossed in honey-chilli sesame glaze."]
+["Hakka Noodles",280,340,4.7,"20-30 min",2,0,"Popular","Wok-tossed noodles with chicken, egg, crunchy vegetables & smoky sauce.","https://www.midwaytreat-itarsi.in/assets/images/Veg%20Hakka%20Noodles.jpeg"],
+["Chicken Fried Rice",260,0,4.6,"20-30 min",1,0,"Popular","Classic egg & chicken fried rice with spring onion and peas.","https://m.yatribhojan.com/Uploads/21052026152020.jpeg"],
+["Chicken Manchurian",340,400,4.8,"25-35 min",2,0,"Chef Special","Crispy chicken balls glazed in garlic-soy Manchurian sauce.","https://chillichopsticks.ca/wp-content/uploads/2026/11/cnc-manchurian-chicken-rice.webp"],
+["Dim Sum (8 pcs)",300,360,4.8,"20-30 min",1,0,"Popular","Steamed chicken dumplings with chilli-garlic dipping sauce.","https://cdn.myportfolio.com/bdafc4de-fa45-4bcb-a13d-69f2c3d57549/8f542396-8ac0-4a05-9512-da9d0a3ed26a_rw_1920.jpg?h=3055923edb62307e9c050c26ab2e2d30"],
+["Hot & Sour Soup",200,0,4.5,"15-25 min",3,0,"","Tangy, peppery soup with chicken, mushroom, tofu & egg ribbons.","https://thecheflock.com/wp-content/uploads/2026/08/cheflock-chinese-hot-and-sour-soup-1024x1024.webp"],
+["Beef Chow Mein",360,420,4.7,"25-35 min",2,0,"Offer","Stir-fried noodles with tender beef strips & capsicum in dark soy sauce.","https://www.easypeasyfoodie.com/wp-content/uploads/2025/03/Easy-Beef-Chow-Mein-Chinese-Takeaway-Copycat-14.jpg"],
+["Sweet & Sour Chicken",330,0,4.6,"25-35 min",1,0,"","Crispy chicken in glossy sweet-sour sauce with pineapple & peppers.","https://assets.touch2success.com/static/eb19121190fdde07d665fe051717fee6/img/1697048572phptiEPUI.jpg"],
+["Kung Pao Chicken",370,440,4.8,"25-35 min",3,0,"Chef Special","Spicy Sichuan chicken with peanuts, dried chillies & Sichuan pepper.","https://cdn2.clevup.in/474920/be55ac8c-dd56-44d1-9b34-598b6d9f0842-1780900524771.png?format=webp"],
+["Spring Rolls (6 pcs)",180,220,4.5,"15-25 min",1,1,"Offer","Golden crispy vegetable spring rolls with sweet chilli dip.","https://madblikket.dk/_next/image?url=%2Fimages%2Fopskrifter%2Fcodex-corpus%2F0385-ovnsproede-vegetariske-foraarsruller.png&w=3840&q=75&dpl=dpl_AKHeYaaupDh9A6LiiqyqU8XzF6yw"],
+["Wonton Soup",240,0,4.6,"20-30 min",1,0,"","Silky chicken wontons in clear ginger broth with spring onion.","https://www.china-thai-roesrath.de/data/kat/36.webp"],
+["Chilli Garlic Prawns",520,620,4.9,"25-35 min",3,0,"Chef Special","Juicy prawns wok-tossed with chilli, garlic & spring onion.","https://chefcandies.com/wp-content/uploads/2026/01/4-20.webp"],
+["Schezwan Fried Rice",300,350,4.6,"20-30 min",3,0,"","Fiery Schezwan rice with chicken, egg & crunchy vegetables.","https://cdn2.clevup.in/474920/vegschezwanfredrice-1771769347914.png?width=1200&format=webp"],
+["Vegetable Manchurian",260,0,4.4,"20-30 min",2,1,"","Veggie dumplings in garlic Manchurian sauce — a veg favourite.","https://vibe.filesafe.space/1774915308397713846/assets/76dc9b5c-82e6-4ce6-b5ac-1c55bf37c219.png"],
+["Chicken Lollipop",320,380,4.7,"25-35 min",2,0,"Popular","Frenched chicken wings in spicy glaze, served with schezwan dip.","https://b.zmtcdn.com/data/dish_photos/f55/ac603321f069134ff183b3d660a8bf55.jpeg"],
+["Egg Drop Soup",170,0,4.3,"15-20 min",0,1,"","Comforting corn & egg drop soup, light and silky.","https://us.noranosh.com/2025/11/image-143.webp"],
+["Beef in Black Bean Sauce",450,520,4.8,"30-40 min",2,0,"Chef Special","Tender beef, peppers & onion in savoury black bean sauce.","https://www.kitchensanctuary.com/wp-content/uploads/2023/07/Beef-in-black-bean-sauce-square-FS.jpg"],
+["Chowmein Veg",220,260,4.4,"20-30 min",2,1,"Offer","Street-style veg chowmein with cabbage, carrot & chilli sauce.","https://pub-863ef00e7a5f45a892803d4befa874c3.r2.dev/1787896482521-917866221.jpg"],
+["Honey Chilli Potato",210,0,4.5,"15-25 min",2,1,"Popular","Crispy potato fingers tossed in honey-chilli sesame glaze.","https://lh3.googleusercontent.com/O76_dy4G2v5wGTq7L7ZjGqjgC_bw_c52QcVM4E_6yngRaRUeZdScRRaaTCWA5Mh7Eas0vTQjwWZXmwchtv-eEOX2NxzdCXZsjumTft54=s0-rw"]
 ],
 indian: [
-["Butter Chicken",450,540,4.9,"30-40 min",2,0,"Popular","Tandoori chicken folded into creamy tomato-butter makhani gravy."],
-["Chicken Tikka Masala",430,0,4.8,"30-40 min",3,0,"Popular","Char-grilled tikka simmered in spiced onion-tomato masala."],
-["Hyderabadi Biryani",460,550,4.9,"35-45 min",3,0,"Chef Special","Dum-cooked basmati with mutton, saffron, mint & fried onions."],
-["Paneer Butter Masala",380,450,4.7,"25-35 min",2,1,"Popular","Soft paneer cubes in rich, creamy makhani sauce."],
-["Butter Naan (2 pcs)",120,0,4.6,"10-20 min",0,1,"","Pillow-soft tandoor naan brushed with melted butter."],
-["Masala Dosa",260,310,4.7,"20-30 min",2,1,"Offer","Crispy golden dosa with spiced potato, sambar & coconut chutney."],
-["Chicken Biryani",380,450,4.8,"30-40 min",3,0,"Popular","Layered chicken biryani with raita & mirchi ka salan."],
-["Palak Paneer",350,0,4.5,"25-35 min",1,1,"","Paneer in smooth spinach gravy with garlic & cream."],
-["Mutton Rogan Josh",520,620,4.8,"35-45 min",3,0,"Chef Special","Kashmiri-style mutton curry, deep red & aromatic."],
-["Dal Makhani",280,330,4.6,"25-35 min",1,1,"Offer","Black lentils simmered overnight with butter & cream."],
-["Chicken Korma",420,0,4.7,"30-40 min",1,0,"","Mild, royal korma with cashew-yogurt gravy & kewra."],
-["Pani Puri (10 pcs)",160,190,4.7,"15-25 min",3,1,"Popular","Crisp puris with spiced mint water, potato & chickpea."],
-["Samosa (4 pcs)",140,0,4.5,"15-20 min",2,1,"","Flaky pastry with spiced potato-pea filling & tamarind chutney."],
-["Tandoori Chicken (Half)",480,560,4.8,"30-40 min",3,0,"Chef Special","Clay-oven roasted chicken with smoky spices & lemon onion."],
-["Chole Bhature",270,320,4.6,"20-30 min",2,1,"Offer","Spicy chickpea curry with fluffy fried bhature."],
-["Fish Curry Goan Style",460,0,4.7,"30-40 min",3,0,"","Tangy coconut-kokum fish curry from the Goan coast."],
-["Veg Biryani",300,350,4.4,"25-35 min",2,1,"","Garden vegetables & paneer layered with saffron basmati."],
-["Gulab Jamun (4 pcs)",150,180,4.8,"10-20 min",0,1,"Popular","Warm, soft milk dumplings soaked in rose-cardamom syrup."]
+["Butter Chicken",450,540,4.9,"30-40 min",2,0,"Popular","Tandoori chicken folded into creamy tomato-butter makhani gravy.","https://cravebitefoodhub.vercel.app/img/butter-chicken.png"],
+["Chicken Tikka Masala",430,0,4.8,"30-40 min",3,0,"Popular","Char-grilled tikka simmered in spiced onion-tomato masala.","https://cazolita.com/img/recipes/sc-pollo-tikka-masala.webp"],
+["Hyderabadi Biryani",460,550,4.9,"35-45 min",3,0,"Chef Special","Dum-cooked basmati with mutton, saffron, mint & fried onions.","https://krishnammaruchulu.com/images/hyderabad/hyderabadi-dum-biryani.jpg"],
+["Paneer Butter Masala",380,450,4.7,"25-35 min",2,1,"Popular","Soft paneer cubes in rich, creamy makhani sauce.","https://buchibabubiryani.com/src/img/products/paneer_butter_masala.png"],
+["Butter Naan (2 pcs)",120,0,4.6,"10-20 min",0,1,"","Pillow-soft tandoor naan brushed with melted butter.","https://cloverstatic.com/menu-assets/items/WKN08HBK6JY0E.jpeg"],
+["Masala Dosa",260,310,4.7,"20-30 min",2,1,"Offer","Crispy golden dosa with spiced potato, sambar & coconut chutney.","https://b.zmtcdn.com/data/dish_photos/761/be29a86c23cb263e76ffd8f14e052761.jpg"],
+["Chicken Biryani",380,450,4.8,"30-40 min",3,0,"Popular","Layered chicken biryani with raita & mirchi ka salan.","https://b.zmtcdn.com/data/dish_photos/bce/9a66b286e719b6c31269e8002887dbce.jpeg"],
+["Palak Paneer",350,0,4.5,"25-35 min",1,1,"","Paneer in smooth spinach gravy with garlic & cream.","https://i.pinimg.com/originals/66/6a/d2/666ad2c5232df77203934f7704840958.png"],
+["Mutton Rogan Josh",520,620,4.8,"35-45 min",3,0,"Chef Special","Kashmiri-style mutton curry, deep red & aromatic.","https://thesouthernspice.com/wp-content/uploads/2026/04/Spl-goat-curry-e1777396623168.png"],
+["Dal Makhani",280,330,4.6,"25-35 min",1,1,"Offer","Black lentils simmered overnight with butter & cream.","https://www.picknsave.co.uk/storage/blog/75e7611d-df7b-417a-ad3a-d5b6b1a3663b.webp"],
+["Chicken Korma",420,0,4.7,"30-40 min",1,0,"","Mild, royal korma with cashew-yogurt gravy & kewra.","https://asiatiskarecept.se/indien/korma.webp"],
+["Pani Puri (10 pcs)",160,190,4.7,"15-25 min",3,1,"Popular","Crisp puris with spiced mint water, potato & chickpea.","https://b.zmtcdn.com/data/pictures/chains/1/21169621/a6f085f0d3bf9123e7613857d5478a4a.jpg?output-format=webp"],
+["Samosa (4 pcs)",140,0,4.5,"15-20 min",2,1,"","Flaky pastry with spiced potato-pea filling & tamarind chutney.","https://chillaxrestaurant.co.nz/wp-content/uploads/2024/01/pexels-satyam-verma-4449068-1-scaled-600x900.jpg"],
+["Tandoori Chicken (Half)",480,560,4.8,"30-40 min",3,0,"Chef Special","Clay-oven roasted chicken with smoky spices & lemon onion.","https://fitzcurrycafe.com.au/wp-content/uploads/2026/08/tandoori_chicken_copper_plate.webp"],
+["Chole Bhature",270,320,4.6,"20-30 min",2,1,"Offer","Spicy chickpea curry with fluffy fried bhature.","https://listahan.co/_astro/chole-bhature.CdXCtkgA_1zGq5a.webp"],
+["Fish Curry Goan Style",460,0,4.7,"30-40 min",3,0,"","Tangy coconut-kokum fish curry from the Goan coast.","https://www.msc.org/images/default-source/msc-english/content-banner/recipes-500x500/goan-fish-curry.jpg"],
+["Veg Biryani",300,350,4.4,"25-35 min",2,1,"","Garden vegetables & paneer layered with saffron basmati.","https://banjaraindianbistro.com/wp-content/uploads/2026/09/Veg-Biryani.png"],
+["Gulab Jamun (4 pcs)",150,180,4.8,"10-20 min",0,1,"Popular","Warm, soft milk dumplings soaked in rose-cardamom syrup.","https://punguskitchen.com/wp-content/uploads/2024/10/Gulab-Jamun.jpg"]
 ]};
 const DISHES = [];
 Object.entries(RAW).forEach(([cuisine, list]) => list.forEach((d, i) => DISHES.push({
   id: cuisine + "-" + i, cuisine, name: d[0], price: d[1], old: d[2], rating: d[3],
-  time: d[4], spicy: d[5], veg: !!d[6], badge: d[7], desc: d[8],
+  time: d[4], spicy: d[5], veg: !!d[6], badge: d[7], desc: d[8], img: d[9] || "",
   orders: 900 - i * 37 + Math.round(d[3] * 40)
 })));
 
@@ -96,6 +96,11 @@ function dishSVG(d, big) {
     <path d="M56 34c-3 5 3 6 0 11M72 30c-3 5 3 6 0 11M88 34c-3 5 3 6 0 11" stroke="${c.main}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".65"/>
     <ellipse cx="70" cy="126" rx="34" ry="5" fill="rgba(120,53,0,.14)"/>
   </svg>`;
+}
+
+function dishPhoto(d, big) {
+  if (!d.img) return dishSVG(d, big);
+  return `<span class="dish-photo">${dishSVG(d, big)}<img src="${d.img}" alt="${d.name}" loading="lazy" onerror="this.remove()"></span>`;
 }
 const spicyIcons = n => n === 0 ? "No spice" : "🌶️".repeat(n);
 
@@ -128,7 +133,7 @@ function render() {
         ${d.badge ? `<span class="dish-badge ${badgeCls}">${d.badge}</span>` : ""}
         <button class="wish ${wishlist.has(d.id) ? "on" : ""}" data-wish="${d.id}" aria-label="Wishlist ${d.name}">${wishlist.has(d.id) ? "❤️" : "🤍"}</button>
         <span class="veg-dot ${d.veg ? "" : "nonveg"}" title="${d.veg ? "Veg" : "Non-Veg"}"></span>
-        ${dishSVG(d)}
+        ${dishPhoto(d)}
       </div>
       <div class="card-body">
         <div class="card-top"><h3>${d.name}</h3><span class="rating">${d.rating} ★</span></div>
@@ -193,7 +198,7 @@ function openQuick(id) {
   quickDish = DISHES.find(d => d.id === id); quickSpice = "Medium"; quickQty = 1;
   const d = quickDish, off = d.old ? Math.round((1 - d.price / d.old) * 100) : 0;
   $("#quickContent").innerHTML = `
-    <div class="quick-visual" style="background:${CUISINES[d.cuisine].bg}">${dishSVG(d, true)}</div>
+    <div class="quick-visual" style="background:${CUISINES[d.cuisine].bg}">${dishPhoto(d, true)}</div>
     <div class="card-top"><h2 style="font-size:1.45rem">${d.name}</h2><span class="rating">${d.rating} ★</span></div>
     <p class="meta">${CUISINES[d.cuisine].flag} ${CUISINES[d.cuisine].label} · 🕐 ${d.time} · ${d.veg ? "🟢 Veg" : "🔴 Non-Veg"} · <span class="spicy">${spicyIcons(d.spicy)}</span></p>
     <p style="color:#7a5a44">${d.desc}</p>
